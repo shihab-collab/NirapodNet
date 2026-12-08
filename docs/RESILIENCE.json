@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-29T17:30:28.847055+00:00",
+  "scope": "single-server LAN app: restart, backup/restore, SIGKILL mid-burst, abrupt client disconnects. No multi-node partition exists to test.",
+  "server": "uvicorn, single worker, localhost",
+  "database": "SQLite (WAL), temporary file",
+  "checks": {
+    "login works after restart": true,
+    "message survives restart": true,
+    "check-in survives restart": true,
+    "backup returns a SQLite file": true,
+    "backup file passes integrity check": true,
+    "login works on the restored backup": true,
+    "restored backup holds the message": true,
+    "database passes integrity check after SIGKILL": true,
+    "server comes back up after SIGKILL": true,
+    "login works after SIGKILL restart": true,
+    "server healthy after 10 abrupt WS disconnects": true,
+    "new WS connection works after the disconnects": true
+  }
+}
