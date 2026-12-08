@@ -1,0 +1,7 @@
+# Test-only dependencies for NirapodNet (Phase 4 — Measurement).
+# The app itself needs only requirements.txt. Install both for tests:
+#   pip install -r requirements.txt -r requirements-test.txt
+# Versions are the ones verified locally on 2026-11-29.
+pytest==9.2.0
+httpx==0.29.0
+websockets==17.4
