@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-29T17:29:09.937151+00:00",
+  "server": "uvicorn, single worker, localhost",
+  "database": "SQLite (WAL), temporary file",
+  "python": "3.12.3",
+  "cpu_count": 4,
+  "measurements": {
+    "rest_latency": {
+      "post_message": {
+        "n": 100,
+        "mean_ms": 7.86,
+        "p50_ms": 7.03,
+        "p95_ms": 10.55,
+        "max_ms": 26.07
+      },
+      "list_broadcasts": {
+        "n": 100,
+        "mean_ms": 4.73,
+        "p50_ms": 4.34,
+        "p95_ms": 5.77,
+        "max_ms": 17.19
+      }
+    },
+    "broadcast_propagation_ms": {
+      "n": 5,
+      "mean_ms": 15.17,
+      "p50_ms": 15.12,
+      "p95_ms": 15.4,
+      "max_ms": 15.43
+    },
+    "throughput": {
+      "requests": 405,
+      "seconds": 5,
+      "req_per_sec": 81.0
+    },
+    "load": {
+      "10": {
+        "users": 10,
+        "success": "10/10",
+        "success_rate": 1.0,
+        "p95_ms": 209.02,
+        "failures": {}
+      },
+      "20": {
+        "users": 20,
+        "success": "20/20",
+        "success_rate": 1.0,
+        "p95_ms": 1102.55,
+        "failures": {}
+      },
+      "50": {
+        "users": 50,
+        "success": "50/50",
+        "success_rate": 1.0,
+        "p95_ms": 7868.5,
+        "failures": {}
+      }
+    },
+    "delivery_reliability": {
+      "sent": 20,
+      "delivered": 20
+    }
+  }
+}
