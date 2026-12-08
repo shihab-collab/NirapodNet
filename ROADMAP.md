@@ -75,7 +75,7 @@ This roadmap tracks the development of NirapodNet through 14 phases (Phase 0–1
 - [x] Add security headers (CSP, HSTS, etc.) — CSP without 'unsafe-inline' (7 style= removed, .hidden class used)
 - [ ] Perform security testing (OWASP Top 10) — self-review in docs/SECURITY.md; formal penetration test deferred to Phase 4
 - [x] Document security architecture and threat model (docs/SECURITY.md)
-> Note (2026-11-25): Phase 3 completed. End-to-end encryption is deliberately not ticked: messages are TLS-only in transit and stored in clear text. Decision (2026-11-25, user chose Path A): the TLS-only limit is accepted as the Phase 3 outcome — no E2E code is written, and the limit is documented in docs/SECURITY.md, README.md and PROGRESS.md as an accepted limitation. If E2E is ever needed, it is a new phase of work. WSS is deployment-dependent: the frontend already uses wss: over HTTPS and TLS is documented, but no certificate is bundled. LAN WSS test passed 2026-11-25: second device (192.168.1.2) connected over https://192.168.1.19:8000 with a self-signed certificate, registered, logged in, got a WS ticket and connected via wss:; SOS, check-ins and broadcasts worked from both devices (see docs/SECURITY.md). Broadcast signing is HMAC (server-side tamper evidence), not public-key verification. Completion work 2026-11-25: failed-login/rate-limit audit logging, CSP without 'unsafe-inline', docs/API.md and docs/SECURITY.md updated, CI workflow + Dockerfile (Docker build NOT verified locally — this machine has no Docker; CI builds it on push), router split (app/main.py 1,624 → 110 lines, routes in app/routers/). Suites after the split: Phase 2 44/44, Phase 3 34/34, audit 40/40, completion 18/18. See tests/run_phase3_checks.py (34/34) and the Phase 3 entry in PROGRESS.md.
+> Note (2026-11-25): Phase 3 completed. End-to-end encryption is deliberately not ticked: messages are TLS-only in transit and stored in clear text. Decision (2026-11-25, user chose Path A): the TLS-only limit is accepted as the Phase 3 outcome — no E2E code is written, and the limit is documented in docs/SECURITY.md, README.md and PROGRESS.md as an accepted limitation. If E2E is ever needed, it is a new phase of work. WSS is deployment-dependent: the frontend already uses wss: over HTTPS and TLS is documented, but no certificate is bundled. LAN WSS test passed 2026-11-25: second device (192.168.1.2) connected over https://192.168.1.19:8000 with a self-signed certificate, registered, logged in, got a WS ticket and connected via wss:; SOS, check-ins and broadcasts worked from both devices (see docs/SECURITY.md). Broadcast signing is HMAC (server-side tamper evidence), not public-key verification. Completion work 2026-11-25: failed-login/rate-limit audit logging, CSP without 'unsafe-inline', docs/API.md and docs/SECURITY.md updated, CI workflow + Dockerfile (Docker build verified by CI on commit a0acb24: Tests run #1, success, 2026-11-26), router split (app/main.py 1,624 → 110 lines, routes in app/routers/). Suites after the split: Phase 2 44/44, Phase 3 34/34, audit 40/40, completion 18/18. See tests/run_phase3_checks.py (34/34) and the Phase 3 entry in PROGRESS.md.
 
 
 **Target Completion:** Week 8-10
@@ -85,16 +85,16 @@ This roadmap tracks the development of NirapodNet through 14 phases (Phase 0–1
 ## Phase 4 — Measurement
 **Goal:** Establish performance baselines and reliability metrics.
 
-- [ ] Build automated testing framework (pytest)
-- [ ] Implement latency measurement (end-to-end, broadcast propagation)
-- [ ] Measure throughput under various loads
-- [ ] Test packet loss and delivery reliability
-- [ ] Load test with 10, 20, 50 concurrent users
-- [ ] Security penetration testing
-- [ ] Resilience testing (network partition, node failure)
-- [ ] Document test methodology and results
-- [ ] Set up CI/CD pipeline with automated tests
-- [ ] Create performance benchmark reports
+- [x] Build automated testing framework (pytest) - done 2026-11-29: pytest.ini, requirements-test.txt, tests/conftest.py, tests/test_smoke.py (10/10), CI runs pytest
+- [x] Implement latency measurement (end-to-end, broadcast propagation) - done 2026-11-29: REST p95 ~15 ms, broadcast ~15 ms to 5 WS clients (docs/BENCHMARKS.md)
+- [x] Measure throughput under various loads - done 2026-11-29: 111 req/s (10 threads, POST /messages)
+- [x] Test packet loss and delivery reliability - done 2026-11-29: 20/20 messages counted back through GET /messages
+- [x] Load test with 10, 20, 50 concurrent users - done 2026-11-29: 10/10, 20/20, 50/50 success; p95 grows 294 ms -> 1,410 ms -> 5,789 ms (see PROGRESS.md note)
+- [x] Security penetration testing - done 2026-11-29: automated self-assessment, tests/run_phase4_pentest.py, 37/37 (docs/PENTEST.md). Formal external pen test still out of scope.
+- [x] Resilience testing (network partition, node failure) - done 2026-11-29: tests/run_phase4_resilience.py, 12/12 - restart persistence, backup/restore, SIGKILL mid-burst, abrupt WS disconnects (docs/RESILIENCE.md). No multi-node partition exists in this single-server deployment.
+- [x] Document test methodology and results - done 2026-11-29: docs/BENCHMARKS.md + docs/BENCHMARKS.json, regenerated by tests/run_phase4_measurements.py
+- [x] Set up CI/CD pipeline with automated tests - done in Phase 3, extended 2026-11-29 with the pytest step and the measurements step
+- [x] Create performance benchmark reports - done 2026-11-29: docs/BENCHMARKS.md (first baseline)
 
 **Target Completion:** Week 11-12
 
@@ -103,8 +103,8 @@ This roadmap tracks the development of NirapodNet through 14 phases (Phase 0–1
 ## Phase 5 — First Real Pilot
 **Goal:** Deploy in a controlled real-world environment with real users.
 
-- [ ] Prepare deployment package (Docker, configuration)
-- [ ] Create operator training materials
+- [x] Prepare deployment package (Docker, configuration) — done 2026-12-08: Dockerfile HEALTHCHECK + docs/DEPLOYMENT.md (prerequisites, .env, TLS cert, start/verify, update, backup/restore, pilot-day checklist, troubleshooting, known limits); healthcheck command verified against a live server (exit 0 up, non-zero down); Docker build verified by CI on push
+- [x] Create operator training materials — done 2026-12-08: docs/OPERATOR_TRAINING.md (roles, login, SOS, check-in, broadcast rules, SOS status flow, audit log, admin tasks, troubleshooting, 30-min drill script, Do/Don't); verified against the real routers and UI; one correction (audit log is operator + admin, roles are admin-only)
 - [ ] Conduct school/community pilot deployment
 - [ ] Run structured emergency drill scenario
 - [ ] Collect user feedback and usability data
@@ -273,8 +273,8 @@ This roadmap tracks the development of NirapodNet through 14 phases (Phase 0–1
 | Phase 1 — Core Prototype | [x] Completed | 3-4 | 2026-08-31 |
 | Phase 2 — Emergency System | [x] Completed | 5-7 | 2026-10-20 |
 | Phase 3 — Security | [x] Completed | 8-10 | 2026-11-25 |
-| Phase 4 — Measurement | [ ] Not Started | 11-12 | - |
-| Phase 5 — First Real Pilot | [ ] Not Started | 13-15 | - |
+| Phase 4 — Measurement | In Progress | 11-12 | Started 2026-11-29 |
+| Phase 5 — First Real Pilot | In Progress | 13-15 | Started 2026-12-08; deployment package done |
 | Phase 6 — Geospatial Layer | [ ] Not Started | 16-19 | - |
 | Phase 7 — Sensor Network | [ ] Not Started | 20-24 | - |
 | Phase 8 — Resilient Networking | [ ] Not Started | 25-30 | - |
